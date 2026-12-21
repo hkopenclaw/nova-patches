@@ -192,7 +192,7 @@ val aiAssistantIconPatch = bytecodePatch(
                             return-object v0
                             :morphe_not_muse
                             nop
-                            const/4 v0, 0x8
+                            const/16 v0, 0x8
                             if-ne p0, v0, :morphe_default_gemini
                             const-string v0, "ai.perplexity.app.android"
                             return-object v0
@@ -263,7 +263,7 @@ val aiAssistantIconPatch = bytecodePatch(
                             return-object v0
                             :morphe_not_muse
                             nop
-                            const/4 v0, 0x8
+                            const/16 v0, 0x8
                             if-ne p0, v0, :morphe_default_gemini
                             const-string v0, "Perplexity"
                             return-object v0
@@ -478,7 +478,7 @@ val aiAssistantIconPatch = bytecodePatch(
                             invoke-interface {p0, v1}, Ljava/util/List;->get(I)Ljava/lang/Object;
                             move-result-object v2
                             invoke-virtual {v0, v2}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
-                            const/4 v1, 0x8
+                            const/16 v1, 0x8
                             invoke-interface {p0, v1}, Ljava/util/List;->get(I)Ljava/lang/Object;
                             move-result-object v2
                             invoke-virtual {v0, v2}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
@@ -630,7 +630,7 @@ val aiAssistantIconPatch = bytecodePatch(
                     aput-object v0, v2, v3
                     new-instance v0, Lzg/k;
                     const-string v1, "PERPLEXITY"
-                    const/4 v3, 0x8
+                    const/16 v3, 0x8
                     invoke-direct {v0, v1, v3}, Ljava/lang/Enum;-><init>(Ljava/lang/String; I)V
                     aput-object v0, v2, v3
                     sput-object v2, Lzg/k;->s:[Lzg/k;
