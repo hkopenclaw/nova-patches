@@ -13,6 +13,7 @@ import app.morphe.patches.nova.shared.Constants.COMPATIBILITY_NOVA
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.builder.MutableMethodImplementation
 import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
+import com.android.tools.smali.dexlib2.immutable.ImmutableMethodParameter
 
 // Nova Launcher 8.1.6 桌面搜尋列「助理」圖示改做 8 個 AI 入口：
 // ChatGPT、Claude、Copilot、Gemini、Grok、Home Assistant、Muse、
@@ -145,7 +146,7 @@ val aiAssistantIconPatch = bytecodePatch(
                 ImmutableMethod(
                     "Lzg/k;",
                     "morphePackage",
-                    listOf("I"),
+                    listOf(ImmutableMethodParameter("I", null, null)),
                     "Ljava/lang/String;",
                     AccessFlags.PUBLIC.value or AccessFlags.STATIC.value,
                     null,
@@ -209,7 +210,7 @@ val aiAssistantIconPatch = bytecodePatch(
                 ImmutableMethod(
                     "Lzg/k;",
                     "morpheLabel",
-                    listOf("I", "Lz0/n;"),
+                    listOf(ImmutableMethodParameter("I", null, null), ImmutableMethodParameter("Lz0/n;", null, null)),
                     "Ljava/lang/String;",
                     AccessFlags.PUBLIC.value or AccessFlags.STATIC.value,
                     null,
@@ -280,7 +281,7 @@ val aiAssistantIconPatch = bytecodePatch(
                 ImmutableMethod(
                     "Lzg/k;",
                     "morphePainter",
-                    listOf("I", "Lz0/n;", "I"),
+                    listOf(ImmutableMethodParameter("I", null, null), ImmutableMethodParameter("Lz0/n;", null, null), ImmutableMethodParameter("I", null, null)),
                     "Lx1/c;",
                     AccessFlags.PUBLIC.value or AccessFlags.STATIC.value,
                     null,
@@ -342,7 +343,7 @@ val aiAssistantIconPatch = bytecodePatch(
                 ImmutableMethod(
                     "Lzg/k;",
                     "morpheIconUri",
-                    listOf("I"),
+                    listOf(ImmutableMethodParameter("I", null, null)),
                     "Landroid/net/Uri;",
                     AccessFlags.PUBLIC.value or AccessFlags.STATIC.value,
                     null,
@@ -437,7 +438,7 @@ val aiAssistantIconPatch = bytecodePatch(
                 ImmutableMethod(
                     "Lzg/k;",
                     "morpheFilterList",
-                    listOf("Ljava/util/List;"),
+                    listOf(ImmutableMethodParameter("Ljava/util/List;", null, null)),
                     "Ljava/util/List;",
                     AccessFlags.PUBLIC.value or AccessFlags.STATIC.value,
                     null,
@@ -492,7 +493,7 @@ val aiAssistantIconPatch = bytecodePatch(
                 ImmutableMethod(
                     "Lzg/k;",
                     "morpheLaunch",
-                    listOf("Landroid/content/Context;"),
+                    listOf(ImmutableMethodParameter("Landroid/content/Context;", null, null)),
                     "V",
                     AccessFlags.PUBLIC.value or AccessFlags.STATIC.value,
                     null,
