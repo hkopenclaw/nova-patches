@@ -81,7 +81,7 @@ private object SettingsListFingerprint : Fingerprint(
     definingClass = "Lqk/a;",
     name = "n",
     returnType = "V",
-    parameters = listOf("Lg0/v0;", "Lnk/a;", "Lz0/n;", "I")
+    parameters = listOf("Lz0/v0;", "Lnk/a;", "Lz0/n;", "I")
 )
 
 private object PrefsClinitFingerprint : Fingerprint(
