@@ -156,48 +156,6 @@ val aiAssistantIconPatch = bytecodePatch(
                     addInstructionsWithLabels(
                         0,
                         """
-                            const/4 v0, 0x2
-                            if-ne p0, v0, :morphe_not_chatgpt
-                            const-string v0, "com.openai.chatgpt"
-                            return-object v0
-                            :morphe_not_chatgpt
-                            nop
-                            const/4 v0, 0x3
-                            if-ne p0, v0, :morphe_not_claude
-                            const-string v0, "com.anthropic.claude"
-                            return-object v0
-                            :morphe_not_claude
-                            nop
-                            const/4 v0, 0x4
-                            if-ne p0, v0, :morphe_not_copilot
-                            const-string v0, "com.microsoft.copilot"
-                            return-object v0
-                            :morphe_not_copilot
-                            nop
-                            const/4 v0, 0x5
-                            if-ne p0, v0, :morphe_not_grok
-                            const-string v0, "ai.x.grok"
-                            return-object v0
-                            :morphe_not_grok
-                            nop
-                            const/4 v0, 0x6
-                            if-ne p0, v0, :morphe_not_ha
-                            const-string v0, "io.homeassistant.companion.android"
-                            return-object v0
-                            :morphe_not_ha
-                            nop
-                            const/4 v0, 0x7
-                            if-ne p0, v0, :morphe_not_muse
-                            const-string v0, "com.facebook.aura"
-                            return-object v0
-                            :morphe_not_muse
-                            nop
-                            const/16 v0, 0x8
-                            if-ne p0, v0, :morphe_default_gemini
-                            const-string v0, "ai.perplexity.app.android"
-                            return-object v0
-                            :morphe_default_gemini
-                            nop
                             const-string v0, "com.google.android.apps.bard"
                             return-object v0
                         """.trimIndent()
@@ -585,73 +543,7 @@ val aiAssistantIconPatch = bytecodePatch(
             )
         }
 
-        // ---- 1. Enum 加 7 個值 ----
-        EnumClinitFingerprint.method.apply {
-            // 原本 [9] filled-new-array、[10] move-result、[11] sput values
-            removeInstructions(9, 3)
-            addInstructions(
-                9,
-                """
-                    const/16 v2, 0x9
-                    new-array v2, v2, [Lzg/k;
-                    const/4 v3, 0x0
-                    aput-object v0, v2, v3
-                    const/4 v3, 0x1
-                    aput-object v1, v2, v3
-                    new-instance v0, Lzg/k;
-                    const-string v1, "CHATGPT"
-                    const/4 v3, 0x2
-                    invoke-direct {v0, v1, v3}, Ljava/lang/Enum;-><init>(Ljava/lang/String; I)V
-                    aput-object v0, v2, v3
-                    new-instance v0, Lzg/k;
-                    const-string v1, "CLAUDE"
-                    const/4 v3, 0x3
-                    invoke-direct {v0, v1, v3}, Ljava/lang/Enum;-><init>(Ljava/lang/String; I)V
-                    aput-object v0, v2, v3
-                    new-instance v0, Lzg/k;
-                    const-string v1, "COPILOT"
-                    const/4 v3, 0x4
-                    invoke-direct {v0, v1, v3}, Ljava/lang/Enum;-><init>(Ljava/lang/String; I)V
-                    aput-object v0, v2, v3
-                    new-instance v0, Lzg/k;
-                    const-string v1, "GROK"
-                    const/4 v3, 0x5
-                    invoke-direct {v0, v1, v3}, Ljava/lang/Enum;-><init>(Ljava/lang/String; I)V
-                    aput-object v0, v2, v3
-                    new-instance v0, Lzg/k;
-                    const-string v1, "HOME_ASSISTANT"
-                    const/4 v3, 0x6
-                    invoke-direct {v0, v1, v3}, Ljava/lang/Enum;-><init>(Ljava/lang/String; I)V
-                    aput-object v0, v2, v3
-                    new-instance v0, Lzg/k;
-                    const-string v1, "MUSE"
-                    const/4 v3, 0x7
-                    invoke-direct {v0, v1, v3}, Ljava/lang/Enum;-><init>(Ljava/lang/String; I)V
-                    aput-object v0, v2, v3
-                    new-instance v0, Lzg/k;
-                    const-string v1, "PERPLEXITY"
-                    const/16 v3, 0x8
-                    invoke-direct {v0, v1, v3}, Ljava/lang/Enum;-><init>(Ljava/lang/String; I)V
-                    aput-object v0, v2, v3
-                    sput-object v2, Lzg/k;->s:[Lzg/k;
-                    move-object v0, v2
-                """.trimIndent()
-            )
-        }
-
-        // ---- 2. 設定清單濾走 Assistant 並排序 ----
-        SettingsListFingerprint.method.apply {
-            // [49] move-result-object v6（values list）
-            addInstructions(
-                50,
-                """
-                    invoke-static {v6}, Lzg/k;->morpheFilterList(Ljava/util/List;)Ljava/util/List;
-                    move-result-object v6
-                """.trimIndent()
-            )
-        }
-
-        // ---- 3. 預設值改 Gemini ----
+        // ---- 1. 預設值改 Gemini ----
         PrefsClinitFingerprint.method.apply {
             // [1433] sget-object v7, Lzg/k;->r（Assistant 預設）
             addInstructions(
@@ -665,65 +557,7 @@ val aiAssistantIconPatch = bytecodePatch(
             )
         }
 
-        // ---- 4. 設定行分派：新 ordinal sentinel 入 g()，0 映射 Gemini ----
-        RowDispatchFingerprint.method.apply {
-            replaceInstruction(45, "const v1, 2131231502")
-            replaceInstruction(46, "const v3, 2132017709")
-            // else 分支 [28] V(key)、[29] q(false)：中間插入 g() call
-            // v1=ordinal、v4=this、v6=composer、v0=flags
-            addInstructions(
-                30,
-                """
-                    shl-int/lit8 v0, v0, 0x6
-                    and-int/lit16 v0, v0, 0x380
-                    move v3, v1
-                    invoke-virtual {v4, v1, v3, v6, v0}, Lzg/k;->g(I I Lz0/n; I)V
-                """.trimIndent()
-            )
-        }
-
-        // ---- 5. 設定行 render：painter／標籤經 helper ----
-        RowRenderFingerprint.method.apply {
-            replaceInstruction(
-                78,
-                "invoke-static {v0, v9, v2}, Lzg/k;->morphePainter(I Lz0/n; I)Lx1/c;"
-            )
-            replaceInstruction(
-                80,
-                "invoke-static/range {v27 .. v28}, Lzg/k;->morpheLabel(I Lz0/n;)Ljava/lang/String;"
-            )
-            replaceInstruction(
-                89,
-                "invoke-static/range {v27 .. v28}, Lzg/k;->morpheLabel(I Lz0/n;)Ljava/lang/String;"
-            )
-        }
-
-        // ---- 6. 設定預覽圖示 ----
-        PreviewIconFingerprint.method.apply {
-            // ordinal 0 映射 Gemini 圖示
-            replaceInstruction(16, "const v0, 2131231502")
-            // 其他 ordinal 原本 throw，改通用圖示
-            replaceInstruction(12, "const v0, 2131231490")
-            replaceInstruction(13, "return v0")
-            replaceInstruction(14, "nop")
-            replaceInstruction(15, "nop")
-        }
-
-        // ---- 7. 搜尋列圖示 ----
-        SearchBarIconFingerprint.method.apply {
-            // ordinal 0 唔再去 Assistant 分支，跌落 helper（映射 Gemini）
-            replaceInstruction(91, "nop")
-            // 其他 ordinal 原本 throw，改 helper 動態 Uri
-            replaceInstruction(
-                106,
-                "invoke-static {v0}, Lzg/k;->morpheIconUri(I)Landroid/net/Uri;"
-            )
-            replaceInstruction(107, "move-result-object v10")
-            replaceInstruction(108, "return-object v10")
-            replaceInstruction(109, "nop")
-        }
-
-        // ---- 8. 執行分流 ----
+        // ---- 2. 執行分流 ----
         LaunchAssistantFingerprint.method.apply {
             addInstructions(
                 0,
